@@ -103,8 +103,9 @@ dsh plugin --profile web add H:\Git\dsh-mydsh\.recovery-tmp\stage\plugins\dsh-ph
 
 `https://github.com/wlxms/dsh-phicoding/tree/main/dsh-plugins/dsh-phicoding`
 
-`package.json` 已声明精确的 `dsh.compatibility.dshReleases` 与 `dshOperations`
-（后者在真实一次性 Profile 验收前保持 `unknown`）。提交步骤与验收命令见
+本包**不声明 DSH 版本要求**：`engines` 只约束 Node（`>=18`），`dsh.compatibility.dsh`
+为 `*`；`engines.dsh`、`peerDependencies`、`dshReleases` / `dshOperations` 都不存在。
+它本质是一组技能加一套检查脚本，装到哪个 DSH 上内容都一样。提交步骤见
 [DSH-STORE.md](../../DSH-STORE.md)。
 
 ## 验证

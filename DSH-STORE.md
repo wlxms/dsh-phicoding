@@ -12,19 +12,23 @@ DSH Store 的自动预检需要从固定 Commit 定位 manifest；单包后不�
 
 ## 当前兼容声明
 
-`dsh-phicoding/package.json` 已声明：
+`dsh-phicoding/package.json` **不声明 DSH 版本要求**：
 
-- `engines.node`: `>=18`
-- `engines.dsh`: `0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2`
-- `dsh.compatibility.dsh`: 与 `engines.dsh` 相同的精确版本列表
-- `dsh.compatibility.dshReleases`: 上述每个完整版本都显式写 `compatible`
-- `dsh.compatibility.dshOperations`: 每个版本的四项操作先如实写 `unknown`
+- `engines.node`: `>=18` —— 唯一的引擎约束
+- `engines.dsh`: 不声明
+- `dsh.compatibility.dsh`: `*`
+- `dshReleases` / `dshOperations`: 不再使用
 
-`dshReleases` 是**来源兼容声明**，不是真实 Profile 验收；`dshOperations` 只有在一次性
-Profile 里实际跑过 install / start / uninstall / rollback 后才能改成 `passed`。
-不要为了过预检把没跑过的操作写成 passed。
+理由是**可判的**，不是姿态：`lib/index.js` 只 import Node 内建模块，向 `ctx.skills`
+注册一个 provider；它不 import `@deepseek-ai/cordis`，也不调用任何随版本变化的宿主 API。
+`peerDependencies` 里那条 cordis 约束因此一并删除——它是一条**假依赖**，只会把安装挡在
+没有理由的版本上。本包本质是「一组技能 + 一套检查脚本」，装到哪个 DSH 上内容都相同。
 
-## 一次性 Profile 验收（拿到 dshOperations 证据）
+`engines.dsh` 之所以删掉而不是写 `*`：宿主用 `satisfiesRange(runtime, constraint)` 判兼容，
+而 `*` 在 npm 语义下**不匹配预发布版本**，运行时又常年是 `0.2.3-alpha.x`。留空才是真正的
+"任意版本"——没有约束，就没有判定。没有问题时不要把它加回来。
+
+## 一次性 Profile 冒烟
 
 在**临时 `DSH_HOME`** 里做，不写真实 Profile：
 
@@ -33,7 +37,7 @@ $env:DSH_HOME = Join-Path $env:TEMP ("dsh-compat-" + [guid]::NewGuid().ToString(
 New-Item -ItemType Directory -Path $env:DSH_HOME | Out-Null
 
 # 1) 安装
-dsh plugin --profile compat add "D:\dsh-mydsh\dsh-phicoding\dsh-plugins\dsh-phicoding"
+dsh plugin --profile compat add "H:\Git\dsh-mydsh\dsh-plugins\dsh-phicoding"
 if ($LASTEXITCODE -ne 0) { throw 'install failed' }
 
 # 2) 启动 / 读配置
@@ -48,9 +52,9 @@ if ($LASTEXITCODE -ne 0) { throw 'uninstall failed' }
 Remove-Item -Recurse -Force $env:DSH_HOME
 ```
 
-每个目标 DSH 版本重复一次，把实际结果填进对应版本的 `dshOperations`。
-命令参数以你本机 DSH CLI 的 `dsh plugin --help` 为准；不同 DSH 版本的 remove
-子命令可能略有差异。
+没有版本矩阵之后，这一步退化成**一次性冒烟**：在临时 Profile 里跑通 install / start /
+uninstall 即可，不再有 `dshOperations` 要填。命令参数以你本机 DSH CLI 的
+`dsh plugin --help` 为准；不同 DSH 版本的 remove 子命令可能略有差异。
 
 ## 复检
 

@@ -1,12 +1,11 @@
 {
   "name": "dsh-phicoding",
   "description": "PhiCoding for DeepSeek Harness: eight ranked core rules, six coding rules, and a framework design method built on minimal-complete and one-way information.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "engines": {
-    "node": ">=18",
-    "dsh": "0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2"
+    "node": ">=18"
   },
   "main": "lib/index.js",
   "exports": { ".": "./lib/index.js", "./package.json": "./package.json" },
@@ -17,29 +16,12 @@
   },
   "files": ["lib", "skills", "checks", "scripts/copilot-kit", "AGENTS.md", "dsh.plugin.json", "cordis.patch.yml", "README.md", "LICENSE"],
   "license": "MIT",
-  "peerDependencies": { "@deepseek-ai/cordis": "^4.0.1" },
   "scripts": { "verify": "node scripts/verify-provider.mjs", "build:copilot": "node scripts/build-copilot-kit.mjs" },
   "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "plugin", "skills", "phicoding", "no-else", "types-over-enums"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "compatibility": {
-      "dsh": "0.2.1-alpha.5 || 0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.2-rc.5 || 0.2.3-alpha.1 || 0.2.3-alpha.2",
-      "dshReleases": {
-        "0.2.1-alpha.5": "compatible",
-        "0.2.1-rc.1": "compatible",
-        "0.2.1-rc.2": "compatible",
-        "0.2.2-rc.5": "compatible",
-        "0.2.3-alpha.1": "compatible",
-        "0.2.3-alpha.2": "compatible"
-      },
-      "dshOperations": {
-        "0.2.1-alpha.5": { "install": "unknown", "start": "unknown", "uninstall": "unknown", "rollback": "unknown" },
-        "0.2.1-rc.1": { "install": "unknown", "start": "unknown", "uninstall": "unknown", "rollback": "unknown" },
-        "0.2.1-rc.2": { "install": "unknown", "start": "unknown", "uninstall": "unknown", "rollback": "unknown" },
-        "0.2.2-rc.5": { "install": "unknown", "start": "unknown", "uninstall": "unknown", "rollback": "unknown" },
-        "0.2.3-alpha.1": { "install": "unknown", "start": "unknown", "uninstall": "unknown", "rollback": "unknown" },
-        "0.2.3-alpha.2": { "install": "unknown", "start": "unknown", "uninstall": "unknown", "rollback": "unknown" }
-      }
+      "dsh": "*"
     }
   }
 }
