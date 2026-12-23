@@ -6,13 +6,13 @@
 // 去要求名字，规则只是在证明自己。
 //
 //   接口        结构：kind == interface          → I 开头
-//   枚举        结构：kind == enum               → E 开头
+//   枚举        结构：kind == enum               → 默认不强制（naming.enum.prefix 显式配置时才判）
 //   特性        结构：基类链终点是 Attribute     → Attribute 结尾
 //   异常        结构：基类链终点是 Exception     → Exception 结尾
 //   扩展类      结构：含 this 首参的方法         → Extension 结尾
 //                且当它只扩展一个本工程类型时，名字要以那个类型开头
 //
-// 枚举本身已不在硬检查里（归法官软审），但一旦出现，它的命名范式仍然要守。
+// 枚举默认不强制前缀；项目显式配置 naming.enum.prefix 时才按配置检查。
 import { readFileSync } from 'node:fs'
 import { hasPrefix, hasSuffix, namingPolicy } from '../../naming.mjs'
 

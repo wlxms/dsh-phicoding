@@ -88,8 +88,8 @@ node dsh-plugins/dsh-phicoding/checks/phicoding.mjs --root <项目根> --diff --
 | 5/6 模块接口 | `META_SURFACE_03` | 模块内 class 数据概念必须有接口；外部 `PureDTO` 不要求接口 | 开（`conceptProgramming`） |
 | 5/6 模块接口 | `META_SURFACE_04` | `PureDTO` 隔离：模块可以引用外部 DTO，但 DTO 不能回引模块内类型 | 开 |
 | 5/6 模块接口 | `META_SURFACE_05` | 模块单向：父模块→子模块禁止；模块→模块外边界/组合根禁止；子→祖先允许；非祖先模块间允许但模块图不得成环 | 开 |
-| 6/6 命名 profile | `META_NAMING_01` | 命名范式：接口 `I` 开头、枚举 `E` 开头、特性 `Attribute` 结尾、异常 `Exception` 结尾、扩展类 `Extension` 结尾；只扩展一个本工程类型时以该类型名开头 | 开（`naming`） |
-| 6/6 命名 profile | `META_NAMING_02` | UE 类型前缀：Actor `A`、UObject `U`、结构体 `F`、Slate `S`、模板 `T`；只对 UE 工程生效，无 UE 根类型时按不适用跳过 | 开（`naming`） |
+| 6/6 命名 profile | `META_NAMING_01` | 命名范式：接口 `I` 开头、枚举默认不强制前缀（显式配置 `naming.enum.prefix` 才要求，如 `E`）、特性 `Attribute` 结尾、异常 `Exception` 结尾、扩展类 `Extension` 结尾；只扩展一个本工程类型时以该类型名开头 | 开（`naming`） |
+| 6/6 命名 profile | `META_NAMING_02` | UE 类型前缀：Actor `A`、UObject `U`、结构体 `F`、Slate `S`、模板 `T`；只约束带 `UClass`/`UStruct` 属性或继承 UE 内建基类的类型，纯 C# 类型豁免；工程里没有 UE 类型时按不适用跳过 | 开（`naming`） |
 
 ### PROFILE：项目/语言风格（半硬）
 

@@ -6,7 +6,8 @@
 
 export const DEFAULT_NAMING = {
   interface: { prefix: 'I' },
-  enum: { prefix: 'E' },
+  // 枚举默认不强制前缀；项目要 E 开头就显式配置 naming.enum.prefix。
+  enum: { prefix: '' },
   attribute: { suffix: 'Attribute' },
   exception: { suffix: 'Exception' },
   extension: { suffixes: ['Extension', 'Extensions'], singleTargetMustLead: true },

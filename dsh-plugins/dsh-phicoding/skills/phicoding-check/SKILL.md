@@ -84,7 +84,7 @@ description: 可判定的自审清单。哲学法官的两个关口——审规�
 | 主干里的实现类型 | 主干源码里出现具体实现的类型名或实现字段 | 设2 |
 | 有注释 | 除 `// [作者 日期] 原因` 追溯记录外的注释 | 编1 |
 | 命名粒度太粗 | 一个名字一个词；`AAndB` 式并列；只有消歧才用多词 | 核4 |
-| **命名不合范式** | 接口没有 `I`、枚举没有 `E`、特性没有 `Attribute`、异常没有 `Exception`、扩展类没有 `Extension(s)` | 核4 |
+| **命名不合范式** | 接口没有 `I`、特性没有 `Attribute`、异常没有 `Exception`、扩展类没有 `Extension(s)`；枚举默认不强制 `E`，显式配置了 `naming.enum.prefix` 才判 | 核4 |
 | 互相引用 | **整张依赖图无环**——不是逐对比对，主干内部同样适用。**两处豁免：自引用；以及一个类型与它自身嵌套类型之间的互指**（同一设计单元，不牵进第三方） | 核6 |
 | **名字分派进主干** | **A** 主干（工厂除外）出现变体名的字面量分派。按用法判：名字在 `==` / `if` / `switch` 里 → 违规；在 `Add("...", new Xxx())` 里 → 允许 | 设2 |
 | **变体不是类型** | **B** 需要被区分的变体没有对应的 CLR 类型，只剩一个数据行 | 规4 |
@@ -224,8 +224,8 @@ $declares[$file] = $type;       // 检查器：循环里赋值，只有最后一
 | --- | --- | --- |
 | `PROFILE_STYLE_01` | **项目/个人 profile（`enable.noElse`）**：主干里没有 `else` | 改成 early return；**early return 表达不了就重新抽象**，而不是加 else |
 | `PROFILE_STYLE_04` | **项目/个人 profile（`enable.noSwitch`）**：主干里没有 `switch` 语句；默认关闭，开启才判 | 用类型/多态或模式匹配；它属于团队风格，不是 C# 标准 |
-| `META_NAMING_01` | **项目 naming profile**：接口 `I` / 枚举 `E` / 特性 `Attribute` / 异常 `Exception` / 扩展类 `Extension(s)`。类别由结构认定，不由名字认定；`E` 前缀由 `naming.enum.prefix` 配置，可关闭 | 改名；项目可关闭 naming stage 或改前缀。类别仍是结构判出来的 |
-| `META_NAMING_02` | UE 家族前缀：沿基类链走到工程外那个名字，首字母是 A/U/F/S/T 时，本类型名字首字母必须相同。**只对 UE 工程生效**——工程里没有 UE 根类型（`AActor` / `UObject` / `FTableRowBase` …）就按不适用跳过 | 改名。判据是基类链，不是手写家族表；接口与枚举由 `META_NAMING_01` 管，这里不重复报 |
+| `META_NAMING_01` | **项目 naming profile**：接口 `I` / 特性 `Attribute` / 异常 `Exception` / 扩展类 `Extension(s)`；枚举默认不强制前缀（`E` 由 `naming.enum.prefix` 显式配置，可关闭）。类别由结构认定，不由名字认定 | 改名；项目可关闭 naming stage 或改前缀。类别仍是结构判出来的 |
+| `META_NAMING_02` | UE 家族前缀：只有 UE 类型才受约束——带 `UClass` / `UStruct` 属性，或基类链落到工程外的 UE 内建基类（`AActor` / `UActorComponent` / `UObject` / `FTableRowBase` …）。`UStruct` 用 `F`，`UClass` 没有 UE 基类时用 `U`，其余沿基类链走到工程外那个名字，首字母是 A/U/F/S/T 时必须相同。**纯 C# 类型（不带属性、不继承 UE 内建基类）豁免，不要求 `U`/`F` 开头**；工程里没有 UE 类型时按不适用跳过 | 改名。判据是属性与基类链，不是手写家族表；接口与枚举由 `META_NAMING_01` 管，这里不重复报 |
 | `PROFILE_STYLE_02` | **项目 profile（`enable.comments`）**：注释只许是结构化追溯记录（全项目，不只主干）：`// [作者 日期 …] 原因`。括号里按空格切，字段表封闭，作者与项目一致，日期 `YYYY-MM-DD`，括号后必须有原因 | 要么删掉；要么写成 `// [wlxms 2026-10-18] 原因`。豁免写进括号：`waive=<规则id> why=<data/serialization/plumbing>`；不要求这套格式时关掉 `enable.comments` |
 | `PROFILE_STYLE_03` | 超过 20 行的方法 / 类，内部至少有一行空行 | 按用途切成组，组与组之间空一行。**切不出组才是信号**——二十行还切不出边界，通常说明该重新抽象，而不是往中间插一行空白稀释它 |
 | `PROFILE_FILE_01` | 语言级 opt-in：`profiles.<lang>.oneTypePerFile` 开启后，一个文件只能有一个 top-level `class` / `record`；嵌套类型不计数，`partial` 同名声明算同一个类型；**同名泛型伴生类（`Foo` + `Foo<T>`）默认豁免**，不同名的 `Bar<T>` 仍算第二个类型。默认关闭，关闭时规则不运行 | 启用方式见 `.phicoding/adapter.json` 的 `profiles.cs.options.oneTypePerFile`；需要数其它类型时用对象形式配 `kinds`；要关闭泛型豁免设 `exemptGenericSameName: false` |

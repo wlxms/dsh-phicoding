@@ -126,7 +126,7 @@ F0 核心 facts
 
 `enable` 是规则激活开关：
 
-- `naming`：`META_NAMING_01/02` 和 `E` 前缀策略；
+- `naming`：`META_NAMING_01/02` 和命名前缀策略（枚举默认不强制，显式配置 `naming.enum.prefix` 才要求，如 `E`）；
 - `directoryModel`：目录模型（`META_DIR_ACYCLIC_01` / `META_DIR_CLASS_01..04`）；
 - `conceptProgramming`：概念编程元模块（`META_SURFACE_02/03`）；
 - `noElse` / `noSwitch` / `comments` / `blankLines`：个人/项目风格；

@@ -92,7 +92,7 @@ description: 编码与设计的总准则。任何写代码、改代码、评审�
 | **配置 DTO 隔离** | `Config/` / `Configs/` 的 PureDTO 不要求接口，但只能引用基础类型/自身 DTO，不能回引模块内类型（`META_SURFACE_04`） |
 | **目录/文件也单向** | **项目 profile（`enable.directoryModel`）**：SCC 必须同代码目录（`META_DIR_CLASS_01`）；目录单元图不得成环（`META_DIR_ACYCLIC_01`）；关闭目录模型后这组规则不运行 |
 | **行为类配接口** | **概念编程元模块（`enable.conceptProgramming`）**：模块内每个行为类至少实现一个接口（`META_SURFACE_02`）；可关闭 |
-| **命名合范式** | **项目 naming profile（`enable.naming`）**：接口 `I` 开头 · 枚举 `E` 开头（可配）· 特性 `Attribute` 结尾 · 异常 `Exception` 结尾 · 扩展类 `Extension(s)` 结尾；关闭 naming 后不判 |
+| **命名合范式** | **项目 naming profile（`enable.naming`）**：接口 `I` 开头 · 枚举默认不强制前缀（显式配置 `naming.enum.prefix` 才检查）· 特性 `Attribute` 结尾 · 异常 `Exception` 结尾 · 扩展类 `Extension(s)` 结尾；关闭 naming 后不判 |
 | **引用不越档** | 引用了 B，就不许再引用同一族里比 B 更具体的类型：**接口档只认接口，抽象档只认抽象，具体档不认可子类** |
 | **实现只持接口** | 字段/属性/事件不得持有本模块具体实现（`SOFT_DESIGN_01`）；具体只在构造边界出现（`SOFT_DESIGN_02`）；具体图无环（`META_REF_ACYCLIC_01`） |
 | **struct 也参与无环** | struct 是数据，但引用边仍进图：`IA -> struct -> IB -> IA` 不允许（`META_REF_ACYCLIC_02`）；纯接口环归软审 |

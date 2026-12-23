@@ -19,7 +19,14 @@ const cases = [
   { name: '接口 I 开头 → 放过', source: 'public interface IFoo { }', red: 0 },
   { name: '接口没有 I 开头 → 违规', source: 'public interface Foo { }', red: 1, expect: /要以 I 开头/ },
   { name: '枚举 E 开头 → 放过', source: 'public enum EKind { A }', red: 0 },
-  { name: '枚举没有 E 开头 → 违规', source: 'public enum Kind { A }', red: 1, expect: /要以 E 开头/ },
+  { name: '枚举没有 E 开头 → 默认放过（前缀不强制）', source: 'public enum Kind { A }', red: 0 },
+  {
+    name: '项目显式配置枚举 E 前缀 → 没有 E 违规',
+    source: 'public enum Kind { A }',
+    red: 1,
+    expect: /要以 E 开头/,
+    config: { naming: { enum: { prefix: 'E' } } },
+  },
   { name: '特性以 Attribute 结尾 → 放过', source: 'public sealed class MarkAttribute : Attribute { }', red: 0 },
   { name: '特性没有 Attribute 结尾 → 违规', source: 'public sealed class Mark : Attribute { }', red: 1, expect: /要以 Attribute 结尾/ },
   { name: '异常以 Exception 结尾 → 放过', source: 'public sealed class BrokenException : Exception { }', red: 0 },
@@ -63,7 +70,14 @@ for (const item of cases) {
   await mkdir(join(dir, '.phicoding'), { recursive: true })
   await writeFile(
     join(dir, '.phicoding', 'config.json'),
-    JSON.stringify({ trunk: '.', variants: [], trunkComments: 'formatted', author: 'Administrator', plan: '' }),
+    JSON.stringify({
+      trunk: '.',
+      variants: [],
+      trunkComments: 'formatted',
+      author: 'Administrator',
+      plan: '',
+      ...(item.config ?? {}),
+    }),
   )
   await writeFile(join(dir, 'Types.cs'), `namespace T;\n\n${item.source}\n`)
 

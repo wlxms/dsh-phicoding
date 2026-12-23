@@ -4,7 +4,6 @@
   "engine": "unreal",
   "naming": {
     "interface": { "prefix": "I" },
-    "enum": { "prefix": "E" },
     "family": { "enabled": true }
   },
   "placement": {
